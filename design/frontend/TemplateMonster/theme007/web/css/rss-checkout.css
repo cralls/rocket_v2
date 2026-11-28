@@ -1,4 +1,4 @@
-/* RSS Rev3, 2026-11-28: align the checkout login link with the Contact heading. */
+/* RSS Rev4, 2026-11-28: labels inside checkout fields. */
 .rss-checkout-page { background: #fff; color: #252525; font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
 .rss-checkout-page .page-wrapper { padding-top: 0; }
 .rss-checkout-page .page-main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 40px; }
@@ -180,3 +180,45 @@
 @media (max-width: 370px) {
   .rss-checkout-page #checkout-payment-method-load .rss-checkout-card-brands { max-width: 84px; }
 }
+
+/* Keep the real labels inside the controls, including after a value is entered. */
+.checkout-index-index.rss-checkout-page .rss-checkout-main
+  :is(#customer-email-fieldset, .fieldset.address, .rss-checkout-credit-card) .field:not(.choice):has(> .control > :is(.input-text:not([type="hidden"]), select, textarea)),
+.checkout-index-index.rss-checkout-page .rss-checkout-main .rss-checkout-credit-card .field.date {
+  position: relative;
+}
+
+.checkout-index-index.rss-checkout-page .rss-checkout-main
+  :is(#customer-email-fieldset, .fieldset.address, .rss-checkout-credit-card) .field:not(.choice):has(> .control > :is(.input-text:not([type="hidden"]), select, textarea)) > label.label,
+.checkout-index-index.rss-checkout-page .rss-checkout-main .rss-checkout-credit-card .field.date > label.label {
+  position: absolute !important; z-index: 1; top: 6px; left: 13px; right: 13px; width: auto !important; float: none !important;
+  padding: 0 !important; margin: 0 !important; text-align: left; font-size: 11px; line-height: 15px; color: #555;
+}
+.checkout-index-index.rss-checkout-page .rss-checkout-main .fieldset.address .field:has(> .control > select) > label.label { right: 30px; }
+
+.checkout-index-index.rss-checkout-page .rss-checkout-main
+  :is(#customer-email-fieldset, .fieldset.address, .rss-checkout-credit-card) .field:not(.choice):has(> label.label):has(> .control > :is(.input-text:not([type="hidden"]), select, textarea)) > .control,
+.checkout-index-index.rss-checkout-page .rss-checkout-main .fieldset.address fieldset.street > .control,
+.checkout-index-index.rss-checkout-page .rss-checkout-main .rss-checkout-credit-card .field.date > .control {
+  width: 100% !important; float: none !important; margin: 0 !important; padding: 0 !important;
+}
+.checkout-index-index.rss-checkout-page .rss-checkout-main
+  :is(#customer-email-fieldset, .fieldset.address, .rss-checkout-credit-card) .field:not(.choice):has(> label.label) > .control > :is(.input-text:not([type="hidden"]), select, textarea) {
+  width: 100% !important; padding-top: 21px; padding-bottom: 4px;
+}
+.checkout-index-index.rss-checkout-page .rss-checkout-main .fieldset.address fieldset.street {
+  grid-column: 1 / -1; width: 100%; margin: 0;
+}
+.checkout-index-index.rss-checkout-page .rss-checkout-main .fieldset.address fieldset.street > legend.label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0;
+}
+.checkout-index-index.rss-checkout-page .rss-checkout-main .fieldset.address [name$=".telephone"] .field-tooltip.toggle { display: none !important; }
+
+.checkout-index-index.rss-checkout-page .rss-checkout-main .rss-checkout-credit-card .field.date .fields.group {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: 100%; margin: 0;
+}
+.checkout-index-index.rss-checkout-page .rss-checkout-main .rss-checkout-credit-card .field.date .fields.group > .field {
+  width: 100%; margin: 0; float: none;
+}
+.checkout-index-index.rss-checkout-page .rss-checkout-main .rss-checkout-credit-card .field.date .control select { padding-top: 21px; padding-bottom: 4px; }
+.checkout-index-index.rss-checkout-page .rss-checkout-main .rss-checkout-credit-card .field.cvv > .control > .input-text { padding-right: 40px; }

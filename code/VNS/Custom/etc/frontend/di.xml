@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- RSS Rev2, 2026-11-01: external media for native and variation galleries. -->
+<!-- RSS Rev3, 2026-11-28: theme-specific checkout field styling and existing media plugins. -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <type name="Magento\Catalog\Block\Product\View\Gallery">
         <plugin name="vns_custom_external_gallery_media" type="VNS\Custom\Plugin\DevProductMediaUrl" sortOrder="100"/>
@@ -9,5 +9,8 @@
     </type>
     <type name="Magento\Swatches\Helper\Data">
         <plugin name="vns_custom_external_swatch_media" type="VNS\Custom\Plugin\DevProductMediaUrl" sortOrder="100"/>
+    </type>
+    <type name="Magento\Checkout\Block\Checkout\LayoutProcessor">
+        <plugin name="vns_custom_checkout_field_labels" type="VNS\Custom\Plugin\CheckoutFieldLabels" sortOrder="100"/>
     </type>
 </config>

@@ -87,24 +87,24 @@
             </div>
             <div class="field number required" data-bind="visible: isFormShown">
                 <label data-bind="attr: {for: getCode() + '-cc-number'}" class="label">
-                    <span><!-- ko text: $t('Credit Card Number')--><!-- /ko --></span>
+                    <span><!-- ko text: $t('Card number')--><!-- /ko --></span>
                 </label>
                 <div class="control">
                     <input type="text" class="input-text" value="" autocomplete="cc-number"
-                           data-bind="attr: {id: getCode() + '-cc-number', name: !useAcceptJs() ? 'payment[cc_number]' : null, title: $t('Credit Card Number'), 'data-container': getCode() + '-cc-number', 'data-validate': JSON.stringify({'required':true, 'validate-cc-number':'#' + getCode() + '-cc-type', 'validate-cc-type':'#' + getCode() + '-cc-type'})},
+                           data-bind="attr: {id: getCode() + '-cc-number', name: !useAcceptJs() ? 'payment[cc_number]' : null, title: $t('Card number'), 'data-container': getCode() + '-cc-number', 'data-validate': JSON.stringify({'required':true, 'validate-cc-number':'#' + getCode() + '-cc-type', 'validate-cc-type':'#' + getCode() + '-cc-type'})},
                     enable: true, textInput: creditCardNumberFormatted"/>
                 </div>
             </div>
             <div class="field date required" data-bind="attr: {id: getCode() + '-cc-type-exp-div'}, visible: isFormShown">
                 <label data-bind="attr: {for: getCode() + '-cc-exp-month'}" class="label">
-                    <span><!-- ko text: $t('Expiration Date')--><!-- /ko --></span>
+                    <span><!-- ko text: $t('Expiration date (MM / YY)')--><!-- /ko --></span>
                 </label>
                 <div class="control">
                     <div class="fields group group-2">
                         <div class="field no-label month">
                             <div class="control">
                                 <select  name="payment[cc_exp_month]" class="select month" autocomplete="cc-exp-month"
-                                         data-bind="attr: {id: getCode() + '-cc-exp-month', 'data-container': getCode() + '-cc-month', 'data-validate': JSON.stringify({required:true, 'validate-cc-exp':'#' + getCode() + '-cc-exp-year'})},
+                                         data-bind="attr: {'aria-label': $t('Expiration month'), id: getCode() + '-cc-exp-month', 'data-container': getCode() + '-cc-month', 'data-validate': JSON.stringify({required:true, 'validate-cc-exp':'#' + getCode() + '-cc-exp-year'})},
                                 enable: true,
                                 options: getCcMonthsValues(),
                                 optionsValue: 'value',
@@ -117,7 +117,7 @@
                         <div class="field no-label year">
                             <div class="control">
                                 <select name="payment[cc_exp_year]" class="select year" autocomplete="cc-exp-year"
-                                        data-bind="attr: {id: getCode() + '-cc-exp-year', 'data-container': getCode() + '-cc-year', 'data-validate': JSON.stringify({required:true})},
+                                        data-bind="attr: {'aria-label': $t('Expiration year'), id: getCode() + '-cc-exp-year', 'data-container': getCode() + '-cc-year', 'data-validate': JSON.stringify({required:true})},
                                 enable: true,
                                 options: getCcYearsValues(),
                                 optionsValue: 'value',
@@ -133,7 +133,7 @@
             <!-- ko if: (hasVerification())-->
             <div class="field cvv required" data-bind="attr: {id: getCode() + '-cc-type-cvv-div'}, visible: (isCcvShown)">
                 <label data-bind="attr: {for: getCode() + '-cc-cid'}" class="label">
-                    <span><!-- ko text: $t('Card Verification Number')--><!-- /ko --></span>
+                    <span><!-- ko text: $t('Security code')--><!-- /ko --></span>
                 </label>
                 <div class="control _with-tooltip">
                     <input type="text"
@@ -143,7 +143,7 @@
                            autocomplete="cc-csc"
                            maxlength="4"
                            data-bind="attr: {id: getCode() + '-cc-cid',
-                       title: $t('Card Verification Number'),
+                       title: $t('Security code'),
                        'data-container': getCode() + '-cc-cvv',
                        'data-validate': JSON.stringify({'required-number':true, 'validate-cc-cvn':'#' + getCode() + '-cc-type'})},
                        enable: true,

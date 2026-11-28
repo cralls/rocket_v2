@@ -15,10 +15,11 @@
       method="post">
     <fieldset id="customer-email-fieldset" class="fieldset" data-bind="blockLoader: isLoading">
         <div class="field required">
-            <label class="label" for="customer-email"><span data-bind="i18n: 'Email Address'"></span></label>
+            <label class="label" for="customer-email"><span data-bind="i18n: 'Email'"></span></label>
             <div class="control">
                 <input class="input-text"
                        type="email"
+                       autocomplete="email"
                        data-bind="
                             textInput: email,
                             hasFocus: emailFocused,
