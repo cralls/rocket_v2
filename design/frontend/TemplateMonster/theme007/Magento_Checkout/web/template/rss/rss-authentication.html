@@ -4,20 +4,14 @@
  * See COPYING.txt for license details.
  */
 -->
+<!-- RSS Rev2, 2026-11-28: omit the standalone checkout login button. -->
 <div class="authentication-wrapper" data-block="authentication" data-bind="visible: isActive()">
-    <button
-        type="button"
-        class="action action-auth-toggle"
-        data-trigger="authentication">
-        <span data-bind="i18n: 'Log in'"></span>
-    </button>
     <div class="block-authentication"
          style="display: none"
          data-bind="mageInit: {
             'Magento_Ui/js/modal/modal':{
                 'type': 'custom',
                 'modalClass': 'authentication-dropdown',
-                'trigger': '[data-trigger=authentication]',
                 'wrapperClass': 'authentication-wrapper',
                 'parentModalClass': '_has-modal-custom _has-auth-shown',
                 'responsive': true,
