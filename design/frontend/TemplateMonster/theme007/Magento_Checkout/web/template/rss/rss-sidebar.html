@@ -1,0 +1,18 @@
+<!-- RSS Rev1: accessible mobile disclosure and the same summary inline on desktop. -->
+<aside id="opc-sidebar" class="rss-checkout-sidebar" aria-label="Order summary">
+    <button class="rss-checkout-summary-toggle" type="button" aria-controls="rss-checkout-summary"
+            data-bind="click: toggleSummary, attr: {'aria-expanded': isSummaryOpen() ? 'true' : 'false'}">
+        <span class="rss-checkout-summary-title" data-bind="text: summaryLabel()"></span>
+        <strong data-bind="text: getEstimatedTotal()"></strong>
+    </button>
+    <div id="rss-checkout-summary" class="rss-checkout-summary-body" data-bind="css: {'_open': isSummaryOpen()}">
+        <!-- ko foreach: getRegion('summary') -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+        <!-- /ko -->
+        <div class="opc-block-shipping-information">
+            <!-- ko foreach: getRegion('shipping-information') -->
+                <!-- ko template: getTemplate() --><!-- /ko -->
+            <!-- /ko -->
+        </div>
+    </div>
+</aside>

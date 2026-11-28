@@ -1,0 +1,11 @@
+<?php
+/** RSS Rev1, 2026-11-28: compact checkout policy links. */
+$baseUrl = rtrim($block->getUrl(''), '/') . '/';
+?>
+<div class="rss-checkout-policy-wrap">
+    <nav class="rss-checkout-policies" aria-label="<?= $block->escapeHtmlAttr(__('Policies')) ?>">
+        <a href="<?= $block->escapeUrl($baseUrl . 'warranty') ?>"><?= $block->escapeHtml(__('Warranty')) ?></a>
+        <a href="<?= $block->escapeUrl($baseUrl . 'privacy-policy.html') ?>"><?= $block->escapeHtml(__('Privacy')) ?></a>
+        <a href="<?= $block->escapeUrl($baseUrl . 'tos.html') ?>"><?= $block->escapeHtml(__('Terms')) ?></a>
+    </nav>
+</div>

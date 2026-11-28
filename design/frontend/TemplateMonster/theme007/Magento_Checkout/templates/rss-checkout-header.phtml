@@ -1,0 +1,18 @@
+<?php
+/** RSS Rev1, 2026-11-28: checkout brand header and link back to cart. */
+/** @var $block \Magento\Checkout\Block\Cart */
+?>
+<header class="rss-checkout-header">
+    <a class="rss-checkout-brand" href="<?= $block->escapeUrl($block->getUrl('')) ?>"
+       aria-label="<?= $block->escapeHtmlAttr(__('Rocket Science Sports home')) ?>">
+        <span class="rss-checkout-brand__art" aria-hidden="true">
+            <img class="rss-checkout-brand__mark" alt=""
+                 src="<?= $block->escapeUrl($block->getViewFileUrl('images/rss/cart-logo-mark.svg')) ?>" />
+            <img class="rss-checkout-brand__wordmark" alt=""
+                 src="<?= $block->escapeUrl($block->getViewFileUrl('images/rss/cart-logo-wordmark.svg')) ?>" />
+        </span>
+    </a>
+    <a class="rss-checkout-link" href="<?= $block->escapeUrl($block->getUrl('checkout/cart')) ?>">
+        <?= $block->escapeHtml(__('Cart (%1)', $block->getItemsSummaryQty())) ?>
+    </a>
+</header>
