@@ -1,4 +1,4 @@
-/* RSS Rev1, 2026-11-28: adapt native cart rows and submit quantity step changes. */
+/* RSS Rev2, 2026-11-28: route the last decrement through Magento's remove action. */
 define(['jquery', 'mage/translate'], function ($, $t) {
     'use strict';
 
@@ -19,7 +19,12 @@ define(['jquery', 'mage/translate'], function ($, $t) {
         }
 
         function syncDecrease($input) {
-            $input.siblings('[data-qty-step="-1"]').prop('disabled', Number($input.val()) <= 1);
+            var quantity = Number($input.val());
+            var canRemove = $input.closest('tr').hasClass('rss-cart-removal-via-stepper');
+
+            $input.siblings('[data-qty-step="-1"]')
+                .prop('disabled', !Number.isFinite(quantity) || quantity <= 0 || (quantity <= 1 && !canRemove))
+                .attr('aria-label', quantity <= 1 && canRemove ? $t('Remove item') : $t('Decrease quantity'));
         }
 
         $table.find('tr.item-info').each(function () {
@@ -37,13 +42,16 @@ define(['jquery', 'mage/translate'], function ($, $t) {
                 movedAll = false;
             }
 
-            if (!$qty.length || $qty.prop('disabled') || $qty.prop('readOnly')) {
+            if (!$update.length || !$qty.length || $qty.prop('disabled') || $qty.prop('readOnly')) {
                 return;
             }
             var $stepper = $('<div>', {'class': 'rss-cart-stepper'});
             $qty.before($stepper);
             $stepper.append(stepperButton(-1, $t('Decrease quantity')), $qty,
                 stepperButton(1, $t('Increase quantity')));
+            if ($row.find('.action-delete[data-post]').length) {
+                $row.addClass('rss-cart-removal-via-stepper');
+            }
             syncDecrease($qty);
         });
 
@@ -61,9 +69,21 @@ define(['jquery', 'mage/translate'], function ($, $t) {
         $form.on('click', '[data-qty-step]', function () {
             var $input = $(this).siblings('[data-role="cart-item-qty"]');
             var quantity = Number($input.val());
-            var next = Math.max(1, quantity + Number($(this).attr('data-qty-step')));
+            var delta = Number($(this).attr('data-qty-step'));
+            var next = Math.max(1, quantity + delta);
 
-            if (!Number.isFinite(quantity) || next === quantity) {
+            if (!Number.isFinite(quantity)) {
+                return;
+            }
+            if (delta < 0 && quantity > 0 && quantity <= 1) {
+                var removeAction = $input.closest('tr').find('.action-delete[data-post]')[0];
+
+                if (removeAction) {
+                    removeAction.click();
+                }
+                return;
+            }
+            if (next === quantity) {
                 return;
             }
             $input.val(next).trigger('change');

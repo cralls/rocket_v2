@@ -1,10 +1,9 @@
 <?xml version="1.0"?>
-<!-- RSS Rev1, 2026-11-28: responsive cart based on Scott's desktop/mobile layouts. -->
+<!-- RSS Rev2, 2026-11-28: end the cart at the primary checkout button. -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <head>
         <title>Rocket Science Sports - Cart</title>
         <css src="css/rss-cart.css"/>
-        <css src="css/rss-footer.css"/>
     </head>
     <body>
         <attribute name="class" value="rss-cart-page"/>
@@ -16,6 +15,12 @@
         <referenceBlock name="checkout.cart.summary.title" remove="true"/>
         <referenceBlock name="checkout.cart.shipping" template="Magento_Checkout::cart/rss-config.phtml"/>
         <referenceBlock name="checkout.cart.coupon" remove="true"/>
+        <referenceBlock name="affiliate_checkout_cart_referalcode" remove="true"/>
+        <referenceBlock name="credit_checkout_cart_creditcode" remove="true"/>
+        <referenceBlock name="checkout.cart.methods.multishipping" remove="true"/>
+        <referenceBlock name="checkout.cart.shortcut.buttons" remove="true"/>
+        <referenceBlock name="checkout.cart.crosssell" remove="true"/>
+        <referenceContainer name="checkout.cart.widget" remove="true"/>
         <referenceBlock name="checkout.cart.form" template="Magento_Checkout::cart/rss-form.phtml"/>
         <referenceBlock name="checkout.cart.methods.onepage.bottom" template="Magento_Checkout::onepage/rss-link.phtml"/>
         <referenceContainer name="cart.summary">
@@ -23,8 +28,7 @@
                    template="Magento_Checkout::cart/rss-total-note.phtml" after="checkout.cart.totals.container"/>
         </referenceContainer>
         <move element="checkout.cart.form" destination="checkout.cart.container" after="checkout.cart.form.before"/>
-        <move element="checkout.cart.widget" destination="checkout.cart.container" after="checkout.cart.form"/>
-        <move element="cart.summary" destination="checkout.cart.container" after="checkout.cart.widget"/>
+        <move element="cart.summary" destination="checkout.cart.container" after="checkout.cart.form"/>
         <move element="checkout.cart.methods.bottom" destination="cart.summary" after="rss.cart.total.note"/>
         <move element="checkout.cart.shipping" destination="cart.summary" before="-"/>
         <referenceBlock name="checkout.cart.totals">
@@ -46,12 +50,9 @@
                 </argument>
             </arguments>
         </referenceBlock>
-        <referenceContainer name="footer.grid-container" remove="true"/>
+        <referenceContainer name="footer" remove="true"/>
+        <referenceBlock name="form.subscribe" remove="true"/>
         <referenceBlock name="newsletter_popup" remove="true"/>
-        <referenceContainer name="footer">
-            <block class="Magento\Framework\View\Element\Template" name="rss.cart.footer"
-                   template="Magento_Theme::html/rss-category-footer.phtml"/>
-        </referenceContainer>
         <referenceBlock name="to.top.button" remove="true"/>
     </body>
 </page>
