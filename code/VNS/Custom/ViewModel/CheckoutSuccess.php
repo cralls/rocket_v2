@@ -1,5 +1,5 @@
 <?php
-/** RSS Rev1, 2026-11-28: present the completed order from the current checkout session. */
+/** RSS Rev2, 2026-11-28: omit empty lines from confirmation addresses. */
 
 namespace VNS\Custom\ViewModel;
 
@@ -36,7 +36,13 @@ class CheckoutSuccess implements ArgumentInterface
 
     public function formatAddress(Address $address): string
     {
-        return trim((string) $this->addressRenderer->format($address, 'text'));
+        $formatted = (string) $this->addressRenderer->format($address, 'text');
+        $lines = preg_split('/\\r\\n|\\r|\\n/', $formatted);
+        $lines = array_filter(array_map('trim', $lines), static function ($line) {
+            return $line !== '';
+        });
+
+        return implode("\n", $lines);
     }
 
     public function getPaymentLabel(Order $order): string
