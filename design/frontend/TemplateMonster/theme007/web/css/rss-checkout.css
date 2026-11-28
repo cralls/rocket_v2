@@ -1,4 +1,4 @@
-/* RSS Rev4, 2026-11-28: labels inside checkout fields. */
+/* RSS Rev5, 2026-11-28: hide the shipping gift row in checkout. */
 .rss-checkout-page { background: #fff; color: #252525; font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
 .rss-checkout-page .page-wrapper { padding-top: 0; }
 .rss-checkout-page .page-main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 40px; }
@@ -222,3 +222,5 @@
 }
 .checkout-index-index.rss-checkout-page .rss-checkout-main .rss-checkout-credit-card .field.date .control select { padding-top: 21px; padding-bottom: 4px; }
 .checkout-index-index.rss-checkout-page .rss-checkout-main .rss-checkout-credit-card .field.cvv > .control > .input-text { padding-right: 40px; }
+
+.checkout-index-index.rss-checkout-page [name="shippingAddress.custom_attributes.shipping_gift"] { display: none !important; }
