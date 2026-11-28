@@ -4,7 +4,7 @@
  * See COPYING.txt for license details.
  */
 -->
-<!-- RSS Rev2, 2026-11-28: omit the standalone checkout login button. -->
+<!-- RSS Rev3, 2026-11-28: open the native sign-in dialog from the Contact heading. -->
 <div class="authentication-wrapper" data-block="authentication" data-bind="visible: isActive()">
     <div class="block-authentication"
          style="display: none"
@@ -12,6 +12,7 @@
             'Magento_Ui/js/modal/modal':{
                 'type': 'custom',
                 'modalClass': 'authentication-dropdown',
+                'trigger': '[data-trigger=rss-checkout-authentication]',
                 'wrapperClass': 'authentication-wrapper',
                 'parentModalClass': '_has-modal-custom _has-auth-shown',
                 'responsive': true,

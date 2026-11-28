@@ -1,4 +1,4 @@
-/* RSS Rev2, 2026-11-28: hide the standalone checkout login link. */
+/* RSS Rev3, 2026-11-28: align the checkout login link with the Contact heading. */
 .rss-checkout-page { background: #fff; color: #252525; font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
 .rss-checkout-page .page-wrapper { padding-top: 0; }
 .rss-checkout-page .page-main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 40px; }
@@ -40,6 +40,12 @@
 .rss-checkout-page .rss-checkout-heading,
 .rss-checkout-page .opc-wrapper .step-title.rss-checkout-heading,
 .rss-checkout-page #checkout-step-payment > .form > .fieldset > .legend { color: #252525; font-size: 22px; line-height: 30px; font-weight: 600; text-transform: none; border: 0; margin: 0 0 12px; padding: 0; }
+.rss-checkout-page .rss-checkout-contact { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.rss-checkout-page .rss-checkout-contact .rss-checkout-heading { margin: 0; }
+.rss-checkout-page .rss-checkout-contact .rss-checkout-login { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 0 2px 8px; border: 0; background: none; box-shadow: none; color: var(--rss-bronze, #ce8e45); font: inherit; font-size: 14px; text-transform: none; }
+.rss-checkout-page .rss-checkout-contact .rss-checkout-login:hover { text-decoration: underline; }
+.checkout-index-index #customer-email-fieldset .field-tooltip.toggle { display: none !important; }
+.checkout-index-index #customer-email-fieldset > .field > .control._with-tooltip { padding-right: 0 !important; }
 .rss-checkout-page #checkout-step-shipping .form-login { margin-bottom: 24px; }
 .rss-checkout-page .rss-checkout-main .form-shipping-address,
 .rss-checkout-page .rss-checkout-main .form-login { max-width: none; margin-top: 0; }
