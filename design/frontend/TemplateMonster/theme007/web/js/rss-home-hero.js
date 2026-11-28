@@ -1,3 +1,4 @@
+/* RSS Rev2, 2026-11-28: full-frame intro, aligned skip target, and quiet Help launcher. */
 define([], function () {
     'use strict';
 
@@ -12,6 +13,18 @@ define([], function () {
         var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var started = false;
         var completed = false;
+
+        function alignSkipTarget() {
+            var width, height, scale;
+            if (!video || !video.videoWidth || !video.videoHeight) {
+                return;
+            }
+            width = hero.clientWidth;
+            height = hero.clientHeight;
+            scale = Math.min(width / video.videoWidth, height / video.videoHeight);
+            hero.style.setProperty('--rss-video-top', ((height - video.videoHeight * scale) / 2) + 'px');
+            hero.style.setProperty('--rss-video-right', ((width - video.videoWidth * scale) / 2) + 'px');
+        }
 
         function getCookie(name) {
             var prefix = name + '=';
@@ -37,6 +50,7 @@ define([], function () {
             }
 
             completed = true;
+            document.body.classList.remove('rss-intro-playing');
 
             if (skipButton) {
                 skipButton.hidden = true;
@@ -81,6 +95,8 @@ define([], function () {
                     video.pause();
                     return;
                 }
+                alignSkipTarget();
+                document.body.classList.add('rss-intro-playing');
                 hero.classList.add('rss-home-hero--video-playing');
                 if (skipButton) {
                     skipButton.hidden = false;
@@ -96,6 +112,15 @@ define([], function () {
 
             if (playPromise && typeof playPromise.catch === 'function') {
                 playPromise.catch(showPodiums);
+            }
+        }
+
+        if (video) {
+            video.addEventListener('loadedmetadata', alignSkipTarget);
+            if (window.ResizeObserver) {
+                new ResizeObserver(alignSkipTarget).observe(hero);
+            } else {
+                window.addEventListener('resize', alignSkipTarget);
             }
         }
 
