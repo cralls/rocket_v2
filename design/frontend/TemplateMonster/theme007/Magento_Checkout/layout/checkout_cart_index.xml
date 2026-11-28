@@ -1,43 +1,57 @@
 <?xml version="1.0"?>
-<!--
-/**
- * Copyright © 2015 Magento. All rights reserved.
- * See COPYING.txt for license details.
- */
--->
+<!-- RSS Rev1, 2026-11-28: responsive cart based on Scott's desktop/mobile layouts. -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
-	<head>
+    <head>
         <title>Rocket Science Sports - Cart</title>
+        <css src="css/rss-cart.css"/>
+        <css src="css/rss-footer.css"/>
     </head>
     <body>
-    	<referenceBlock name="page.main.title">
-		    <action method="setPageTitle">
-		        <argument translate="true" name="title" xsi:type="string">Rocket Science Sports - Cart</argument>
-		    </action>
-		</referenceBlock>
-        <referenceContainer name="checkout.cart.items">
-            <referenceContainer name="checkout.cart.container" htmlTag="div" htmlClass="cart-container row">
-                <container name="cart.table" htmlTag="div" htmlClass="cart-table col-md-8"/>
-                <container name="cart.summary.wrapper" htmlTag="div" htmlClass="col-md-4"  after="cart.table">
-                    <referenceContainer name="cart.summary" htmlClass="cart-summary">
-                        <block class="Magento\Framework\View\Element\Template" name="checkout.cart.summary.title" before="-" template="Magento_Theme::text.phtml">
-                            <arguments>
-                                <argument translate="true" name="text" xsi:type="string">Summary</argument>
-                                <argument name="tag" xsi:type="string">strong</argument>
-                                <argument name="css_class" xsi:type="string">summary title</argument>
-                            </arguments>
-                        </block>
-                    </referenceContainer>
-                </container>
-            </referenceContainer>
+        <attribute name="class" value="rss-cart-page"/>
+        <referenceContainer name="header.container" remove="true"/>
+        <referenceContainer name="page.top" remove="true"/>
+        <referenceBlock name="page.main.title" remove="true"/>
+        <referenceBlock name="checkout.cart" template="Magento_Checkout::cart/rss-cart.phtml"/>
+        <referenceContainer name="checkout.cart.container" htmlClass="cart-container rss-cart-content"/>
+        <referenceBlock name="checkout.cart.summary.title" remove="true"/>
+        <referenceBlock name="checkout.cart.shipping" template="Magento_Checkout::cart/rss-config.phtml"/>
+        <referenceBlock name="checkout.cart.coupon" remove="true"/>
+        <referenceBlock name="checkout.cart.form" template="Magento_Checkout::cart/rss-form.phtml"/>
+        <referenceBlock name="checkout.cart.methods.onepage.bottom" template="Magento_Checkout::onepage/rss-link.phtml"/>
+        <referenceContainer name="cart.summary">
+            <block class="Magento\Framework\View\Element\Template" name="rss.cart.total.note"
+                   template="Magento_Checkout::cart/rss-total-note.phtml" after="checkout.cart.totals.container"/>
         </referenceContainer>
-        <move element="checkout.cart.form"              destination="cart.table" before="-"/>
-        <move element="checkout.cart.form.before"       destination="checkout.cart.container" before="cart.summary"/>
-        <move element="checkout.cart.widget"            destination="checkout.cart.container" after="checkout.cart.form"/>
-        <move element="checkout.cart.shipping"          destination="cart.summary" after="checkout.cart.summary.title"/>
-        <move element="checkout.cart.coupon"            destination="cart.summary" after="checkout.cart.shipping"/>
-        <move element="checkout.cart.totals.container"  destination="cart.summary"/>
-        <move element="checkout.cart.methods.bottom"    destination="cart.summary"/>
-        <move element="cart.summary"                    destination="cart.summary.wrapper" before="-"/>
+        <move element="checkout.cart.form" destination="checkout.cart.container" after="checkout.cart.form.before"/>
+        <move element="checkout.cart.widget" destination="checkout.cart.container" after="checkout.cart.form"/>
+        <move element="cart.summary" destination="checkout.cart.container" after="checkout.cart.widget"/>
+        <move element="checkout.cart.methods.bottom" destination="cart.summary" after="rss.cart.total.note"/>
+        <move element="checkout.cart.shipping" destination="cart.summary" before="-"/>
+        <referenceBlock name="checkout.cart.totals">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="block-totals" xsi:type="array">
+                            <item name="children" xsi:type="array">
+                                <item name="grand-total" xsi:type="array">
+                                    <item name="component" xsi:type="string">js/rss-cart-total</item>
+                                    <item name="config" xsi:type="array">
+                                        <item name="title" xsi:type="string" translate="true">Estimated total</item>
+                                        <item name="template" xsi:type="string">Magento_Checkout/cart/totals/rss-grand-total</item>
+                                    </item>
+                                </item>
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+        <referenceContainer name="footer.grid-container" remove="true"/>
+        <referenceBlock name="newsletter_popup" remove="true"/>
+        <referenceContainer name="footer">
+            <block class="Magento\Framework\View\Element\Template" name="rss.cart.footer"
+                   template="Magento_Theme::html/rss-category-footer.phtml"/>
+        </referenceContainer>
+        <referenceBlock name="to.top.button" remove="true"/>
     </body>
 </page>

@@ -1,0 +1,28 @@
+<?php
+/** RSS Rev1, 2026-11-28: cart-specific brand header and native cart content. */
+/** @var $block \Magento\Checkout\Block\Cart */
+$hasItems = (bool)$block->getItemsCount();
+?>
+<div class="rss-cart">
+    <header class="rss-cart-header">
+        <a class="rss-cart-brand" href="<?= $block->escapeUrl($block->getUrl('')) ?>"
+           aria-label="<?= $block->escapeHtmlAttr(__('Rocket Science Sports home')) ?>">
+            <span class="rss-cart-brand__art" aria-hidden="true">
+                <img class="rss-cart-brand__mark" alt=""
+                     src="<?= $block->escapeUrl($block->getViewFileUrl('images/rss/cart-logo-mark.svg')) ?>" />
+                <img class="rss-cart-brand__wordmark" alt=""
+                     src="<?= $block->escapeUrl($block->getViewFileUrl('images/rss/cart-logo-wordmark.svg')) ?>" />
+            </span>
+        </a>
+        <a class="rss-cart-link" href="<?= $block->escapeUrl($block->getUrl('checkout/cart')) ?>" aria-current="page">
+            <?= $block->escapeHtml(__('Cart (%1)', $block->getItemsSummaryQty())) ?>
+        </a>
+    </header>
+    <div class="rss-cart-top">
+        <h1><?= $block->escapeHtml(__('Your cart')) ?></h1>
+        <a class="rss-cart-link" href="<?= $block->escapeUrl($block->getContinueShoppingUrl()) ?>">
+            <?= $block->escapeHtml(__('Continue shopping')) ?>
+        </a>
+    </div>
+    <?= /* @noEscape */ $block->getChildHtml($hasItems ? 'with-items' : 'no-items') ?>
+</div>

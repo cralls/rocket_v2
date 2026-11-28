@@ -1,0 +1,13 @@
+<?php
+/** RSS Rev1, 2026-11-28: preserve Magento's checkout action with the cart design's label. */
+/** @var $block \Magento\Checkout\Block\Onepage\Link */
+?>
+<?php if ($block->isPossibleOnepageCheckout()): ?>
+    <button type="button"
+            data-role="proceed-to-checkout"
+            data-mage-init='{"Magento_Checkout/js/proceed-to-checkout":{"checkoutUrl":"<?= $block->escapeJs($block->escapeUrl($block->getCheckoutUrl())) ?>"}}'
+            class="action primary checkout<?= $block->isDisabled() ? ' disabled' : '' ?>"
+            <?= $block->isDisabled() ? 'disabled="disabled"' : '' ?>>
+        <span><?= $block->escapeHtml(__('Check out')) ?></span>
+    </button>
+<?php endif; ?>

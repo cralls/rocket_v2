@@ -1,0 +1,18 @@
+<?php
+/** RSS Rev1, 2026-11-28: keep Magento's quote configuration without rendering the shipping estimator. */
+/** @var $block \Magento\Checkout\Block\Cart\Shipping */
+/** @var $secureRenderer \Magento\Framework\View\Helper\SecureHtmlRenderer */
+$config = $block->getSerializedCheckoutConfig();
+$loader = $block->escapeJs($block->escapeUrl($block->getViewFileUrl('images/loader-1.gif')));
+$baseUrl = $block->escapeJs($block->escapeUrl($block->getBaseUrl()));
+$script = <<<JS
+window.checkoutConfig = {$config};
+window.customerData = window.checkoutConfig.customerData;
+window.isCustomerLoggedIn = window.checkoutConfig.isCustomerLoggedIn;
+require(['mage/url', 'Magento_Ui/js/block-loader'], function (url, blockLoader) {
+    blockLoader('{$loader}');
+    url.setBaseUrl('{$baseUrl}');
+});
+JS;
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $script, false) ?>
