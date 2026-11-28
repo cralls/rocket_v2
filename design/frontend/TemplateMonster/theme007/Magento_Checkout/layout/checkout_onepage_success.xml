@@ -1,12 +1,12 @@
 <?xml version="1.0"?>
-<!-- RSS Rev1, 2026-11-28: branded order confirmation on the native success route. -->
+<!-- RSS Rev2, 2026-11-28: use a single Magento body class for the shared checkout styles. -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <head>
         <css src="css/rss-checkout.css"/>
         <css src="css/rss-checkout-success.css" />
     </head>
     <body>
-        <attribute name="class" value="rss-checkout-page rss-success-page"/>
+        <attribute name="class" value="rss-checkout-page"/>
         <referenceContainer name="header.container" remove="true"/>
         <referenceContainer name="page.top" remove="true"/>
         <referenceContainer name="footer" remove="true"/>
