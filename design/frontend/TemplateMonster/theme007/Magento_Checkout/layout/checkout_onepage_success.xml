@@ -1,11 +1,38 @@
 <?xml version="1.0"?>
-<body>
-    <referenceContainer name="order.success.additional.info">
-        <block class="Magento\Framework\View\Element\Template" name="vns.order.success" template="Magento_Checkout::send_deposit_email.phtml" after="-">
-        </block>
-    </referenceContainer>
-    <referenceBlock name="head.additional">
-		<block class="VNS\Custom\Block\Greviews" name="gtag_reviews" template="Magento_Checkout::greviews.phtml"/>
-        <block class="VNS\Custom\Block\Gtag" name="gtag_success" template="Magento_Checkout::gtags_success.phtml"/>
-    </referenceBlock>
-</body>
+<!-- RSS Rev1, 2026-11-28: branded order confirmation on the native success route. -->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="css/rss-checkout.css"/>
+        <css src="css/rss-checkout-success.css" />
+    </head>
+    <body>
+        <attribute name="class" value="rss-checkout-page rss-success-page"/>
+        <referenceContainer name="header.container" remove="true"/>
+        <referenceContainer name="page.top" remove="true"/>
+        <referenceContainer name="footer" remove="true"/>
+        <referenceBlock name="form.subscribe" remove="true"/>
+        <referenceBlock name="newsletter_popup" remove="true"/>
+        <referenceBlock name="to.top.button" remove="true"/>
+        <referenceBlock name="page.main.title" remove="true"/>
+        <referenceBlock name="checkout.registration" remove="true"/>
+        <referenceContainer name="content">
+            <block class="Magento\Checkout\Block\Cart" name="rss.success.header" before="checkout.success"
+                   template="Magento_Checkout::rss-checkout-header.phtml" cacheable="false"/>
+        </referenceContainer>
+        <referenceBlock name="checkout.success" template="Magento_Checkout::rss-success.phtml">
+            <arguments>
+                <argument name="rss_order" xsi:type="object">VNS\Custom\ViewModel\CheckoutSuccess</argument>
+            </arguments>
+            <block class="Magento\Framework\View\Element\Template" name="rss.success.policies"
+                   as="policies" template="Magento_Checkout::rss-checkout-policies.phtml"/>
+        </referenceBlock>
+        <referenceContainer name="order.success.additional.info">
+            <block class="Magento\Framework\View\Element\Template" name="vns.order.success"
+                   template="Magento_Checkout::send_deposit_email.phtml" after="-"/>
+        </referenceContainer>
+        <referenceBlock name="head.additional">
+            <block class="VNS\Custom\Block\Greviews" name="gtag_reviews" template="Magento_Checkout::greviews.phtml"/>
+            <block class="VNS\Custom\Block\Gtag" name="gtag_success" template="Magento_Checkout::gtags_success.phtml"/>
+        </referenceBlock>
+    </body>
+</page>

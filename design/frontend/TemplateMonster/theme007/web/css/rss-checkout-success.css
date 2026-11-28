@@ -1,0 +1,50 @@
+/* RSS Rev1, 2026-11-28: desktop and mobile order confirmation. */
+.rss-success-page .rss-success-main { padding-top: 56px; }
+.rss-success-grid--no-order { grid-template-columns: minmax(0, 627px); }
+.rss-success-page .rss-success-sidebar { background: #f3f3f3; }
+
+.rss-success-heading { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+.rss-success-check { display: grid; place-items: center; flex: 0 0 46px; height: 46px; border: 2px solid #1773b0; border-radius: 50%; color: #1773b0; font-size: 25px; line-height: 1; }
+.rss-success-number { color: #707070; font-size: 12px; line-height: 18px; }
+.rss-success-number a { color: inherit; text-decoration: underline; }
+.rss-success-page .rss-success-heading h1 { margin: 0; padding: 0; font-size: 25px; font-weight: 500; line-height: 1.5; color: #252525; text-transform: none; letter-spacing: normal; overflow-wrap: anywhere; }
+
+.rss-success-card { margin-bottom: 18px; padding: 23px; border: 1px solid #d4d4d4; border-radius: 6px; }
+.rss-success-confirmation { min-height: 114px; }
+.rss-success-page .rss-success-card h2,
+.rss-success-page .rss-success-card h3 { margin: 0 0 8px; padding: 0; color: #252525; font-size: 16px; font-weight: 500; line-height: 24px; letter-spacing: normal; text-transform: none; }
+.rss-success-page .rss-success-card p,
+.rss-success-page .rss-success-card address { margin: 0; color: #252525; font-size: 14px; line-height: 21px; font-style: normal; overflow-wrap: anywhere; }
+.rss-success-page .rss-success-card address { white-space: pre-line; }
+.rss-success-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 22px; margin-top: 22px; }
+
+.rss-success-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; font-size: 12px; }
+.rss-success-actions a { color: #ce8e45; }
+.rss-success-page .rss-success-actions .rss-success-continue { display: inline-flex; align-items: center; justify-content: center; min-height: 57px; width: 246px; max-width: 100%; margin: 0; padding: 8px 14px; border: 1px solid #d8bb72; border-radius: 14px; background: #d8bb72; color: #000; font-size: 18px; font-weight: 600; line-height: 1.5; text-transform: uppercase; text-align: center; text-decoration: none; }
+.rss-success-page .rss-success-actions .rss-success-continue:hover { background: #e2c888; }
+.rss-success-page .rss-success-main .rss-checkout-policy-wrap { display: block; background: none; }
+.rss-success-page .rss-success-main .rss-checkout-policy-wrap::after { content: none; }
+.rss-success-page .rss-success-main .rss-checkout-policies { margin: 0; width: 100%; }
+
+.rss-success-page .rss-success-products { list-style: none; margin: 0 0 24px; padding: 0; }
+.rss-success-product { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 15px; align-items: center; margin: 0 0 22px; font-size: 14px; line-height: 21px; overflow-wrap: anywhere; }
+.rss-success-product:last-child { margin-bottom: 0; }
+.rss-success-photo { position: relative; width: 64px; height: 72px; }
+.rss-success-photo img { display: block; width: 64px; height: 72px; object-fit: contain; background: white; border: 1px solid #d4d4d4; border-radius: 8px; }
+.rss-success-qty { position: absolute; top: -6px; right: -6px; min-width: 21px; min-height: 21px; padding: 0 4px; border-radius: 30px; color: #fff; background: #707070; text-align: center; font-size: 12px; }
+.rss-success-options { color: #707070; font-size: 12px; line-height: 18px; }
+.rss-success-amount { text-align: right; }
+.rss-success-page .rss-success-totals { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 12px; margin: 0; font-size: 14px; line-height: 21px; }
+.rss-success-page .rss-success-totals dt, .rss-success-page .rss-success-totals dd { margin: 0; font-weight: 400; font-style: normal; }
+.rss-success-page .rss-success-totals dd { text-align: right; }
+.rss-success-page .rss-success-totals .rss-success-total { margin-top: 10px; font-size: 20px; line-height: 30px; }
+.rss-success-total span { margin-right: 4px; color: #707070; font-size: 12px; }
+
+@media (max-width: 767px) {
+    .rss-success-page .rss-success-main { padding-top: 48px; }
+    .rss-success-page .rss-success-heading h1 { font-size: 23px; }
+    .rss-success-confirmation { min-height: 135px; }
+    .rss-success-details { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .rss-success-actions { flex-direction: column; align-items: stretch; }
+    .rss-success-page .rss-success-actions .rss-success-continue { width: 100%; }
+}

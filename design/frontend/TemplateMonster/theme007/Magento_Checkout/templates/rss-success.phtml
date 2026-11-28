@@ -1,0 +1,154 @@
+<?php
+/** RSS Rev1, 2026-11-28: responsive order confirmation with the real order and totals. */
+/** @var $block \Magento\Checkout\Block\Onepage\Success */
+/** @var $view \VNS\Custom\ViewModel\CheckoutSuccess */
+$view = $block->getData('rss_order');
+$order = $view->getOrder();
+$billingAddress = $order ? $order->getBillingAddress() : null;
+$firstName = $order ? trim((string) $order->getCustomerFirstname()) : '';
+if ($firstName === '' && $billingAddress) {
+    $firstName = trim((string) $billingAddress->getFirstname());
+}
+?>
+<div class="rss-checkout-grid rss-success-grid<?= $order ? '' : ' rss-success-grid--no-order' ?>">
+    <?php if ($order): ?>
+        <?php
+        $total = $order->formatPriceTxt($order->getGrandTotal());
+        $qty = (float) $order->getTotalQtyOrdered();
+        $subtotalLabel = $qty === 1.0 ? __('Subtotal · 1 item') : __('Subtotal · %1 items', $qty);
+        $shippingAddress = $order->getIsVirtual() ? null : $order->getShippingAddress();
+        $paymentLabel = $view->getPaymentLabel($order);
+        $payment = $order->getPayment();
+        $paymentAmount = (float) $order->getTotalPaid();
+        if ($paymentAmount <= 0 && $payment) {
+            $paymentAmount = (float) $payment->getAmountAuthorized();
+        }
+        ?>
+        <aside class="rss-checkout-sidebar rss-success-sidebar"
+               aria-label="<?= $block->escapeHtmlAttr(__('Order summary')) ?>"
+               data-mage-init='{"js/rss-success-summary":{}}'>
+            <button type="button" class="rss-checkout-summary-toggle" aria-controls="rss-success-summary"
+                    aria-expanded="true"
+                    data-show="<?= $block->escapeHtmlAttr(__('Show order summary')) ?>"
+                    data-hide="<?= $block->escapeHtmlAttr(__('Hide order summary')) ?>">
+                <span class="rss-checkout-summary-title"><?= $block->escapeHtml(__('Hide order summary')) ?></span>
+                <strong><?= $block->escapeHtml($total) ?></strong>
+            </button>
+            <div id="rss-success-summary" class="rss-checkout-summary-body _open">
+                <ul class="rss-success-products">
+                    <?php foreach ($order->getAllVisibleItems() as $item): ?>
+                        <?php $options = $view->getOptions($item); ?>
+                        <li class="rss-success-product">
+                            <span class="rss-success-photo">
+                                <img width="64" height="72" src="<?= $block->escapeUrl($view->getThumbnail($item)) ?>" alt="">
+                                <span class="rss-success-qty"
+                                      aria-label="<?= $block->escapeHtmlAttr(__('Quantity: %1', (float) $item->getQtyOrdered())) ?>">
+                                    <?= $block->escapeHtml((float) $item->getQtyOrdered()) ?>
+                                </span>
+                            </span>
+                            <div>
+                                <div><?= $block->escapeHtml($item->getName()) ?></div>
+                                <?php if ($options): ?>
+                                    <span class="rss-success-options"><?= $block->escapeHtml(implode(' / ', $options)) ?></span>
+                                <?php endif; ?>
+                            </div>
+                            <span class="rss-success-amount"><?= $block->escapeHtml($order->formatPriceTxt($item->getRowTotal())) ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+                <dl class="rss-success-totals">
+                    <dt><?= $block->escapeHtml($subtotalLabel) ?></dt>
+                    <dd><?= $block->escapeHtml($order->formatPriceTxt($order->getSubtotal())) ?></dd>
+                    <?php if ((float) $order->getDiscountAmount() !== 0.0): ?>
+                        <dt><?= $block->escapeHtml(__('Discount')) ?></dt>
+                        <dd><?= $block->escapeHtml($order->formatPriceTxt($order->getDiscountAmount())) ?></dd>
+                    <?php endif; ?>
+                    <?php if (!$order->getIsVirtual()): ?>
+                        <dt><?= $block->escapeHtml(__('Shipping')) ?></dt>
+                        <dd><?= $block->escapeHtml($order->formatPriceTxt($order->getShippingAmount())) ?></dd>
+                    <?php endif; ?>
+                    <dt><?= $block->escapeHtml(__('Taxes')) ?></dt>
+                    <dd><?= $block->escapeHtml($order->formatPriceTxt($order->getTaxAmount())) ?></dd>
+                    <dt class="rss-success-total"><?= $block->escapeHtml(__('Total')) ?></dt>
+                    <dd class="rss-success-total">
+                        <span><?= $block->escapeHtml($order->getOrderCurrencyCode()) ?></span>
+                        <strong><?= $block->escapeHtml($total) ?></strong>
+                    </dd>
+                </dl>
+            </div>
+        </aside>
+    <?php endif; ?>
+
+    <div class="rss-checkout-main rss-success-main">
+        <div class="rss-success-heading">
+            <span class="rss-success-check" aria-hidden="true">✓</span>
+            <div>
+                <?php if ($order): ?>
+                    <div class="rss-success-number">
+                        <?php $orderNumber = __('Order number #%1', $order->getIncrementId()); ?>
+                        <?php if ($block->getCanViewOrder()): ?>
+                            <a href="<?= $block->escapeUrl($block->getViewOrderUrl()) ?>">
+                                <?= $block->escapeHtml($orderNumber) ?>
+                            </a>
+                        <?php else: ?>
+                            <?= $block->escapeHtml($orderNumber) ?>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+                <h1><?= $block->escapeHtml($firstName === '' ? __('Thank you!') : __('Thank you, %1!', $firstName)) ?></h1>
+            </div>
+        </div>
+        <section class="rss-success-card rss-success-confirmation">
+            <h2><?= $block->escapeHtml(__('Your order is confirmed')) ?></h2>
+            <p><?= $block->escapeHtml(__('You’ll receive a confirmation email with your order details shortly.')) ?></p>
+        </section>
+        <?php if ($order): ?>
+            <section class="rss-success-card">
+                <h2><?= $block->escapeHtml(__('Order details')) ?></h2>
+                <div class="rss-success-details">
+                    <div>
+                        <h3><?= $block->escapeHtml(__('Contact information')) ?></h3>
+                        <p><?= $block->escapeHtml($order->getCustomerEmail()) ?></p>
+                    </div>
+                    <?php if ($paymentLabel !== ''): ?>
+                        <div>
+                            <h3><?= $block->escapeHtml(__('Payment method')) ?></h3>
+                            <p><?= $block->escapeHtml($paymentAmount > 0
+                                ? __('%1 · %2', $paymentLabel, $order->formatPriceTxt($paymentAmount))
+                                : $paymentLabel) ?></p>
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($shippingAddress): ?>
+                        <div>
+                            <h3><?= $block->escapeHtml(__('Shipping address')) ?></h3>
+                            <address><?= $block->escapeHtml($view->formatAddress($shippingAddress)) ?></address>
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($billingAddress): ?>
+                        <div>
+                            <h3><?= $block->escapeHtml(__('Billing address')) ?></h3>
+                            <address><?= $block->escapeHtml($view->formatAddress($billingAddress)) ?></address>
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($shippingAddress && $order->getShippingDescription()): ?>
+                        <div>
+                            <h3><?= $block->escapeHtml(__('Shipping method')) ?></h3>
+                            <p><?= $block->escapeHtml($order->getShippingDescription()) ?></p>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </section>
+        <?php endif; ?>
+
+        <?= /* @noEscape */ $block->getAdditionalInfoHtml() ?>
+        <div class="rss-success-actions">
+            <div><?= $block->escapeHtml(__('Need help?')) ?>
+                <a href="<?= $block->escapeUrl($block->getUrl('contact')) ?>"><?= $block->escapeHtml(__('Contact us')) ?></a>
+            </div>
+            <a class="action primary rss-success-continue" href="<?= $block->escapeUrl($block->getContinueUrl()) ?>">
+                <?= $block->escapeHtml(__('Continue shopping')) ?>
+            </a>
+        </div>
+        <?= /* @noEscape */ $block->getChildHtml('policies') ?>
+    </div>
+</div>
