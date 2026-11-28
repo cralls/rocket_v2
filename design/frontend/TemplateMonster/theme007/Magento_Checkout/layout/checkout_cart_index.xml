@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
-<!-- RSS Rev2, 2026-11-28: end the cart at the primary checkout button. -->
+<!-- RSS Rev3, 2026-11-28: render only Estimated total and load revised cart assets. -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <head>
         <title>Rocket Science Sports - Cart</title>
-        <css src="css/rss-cart.css"/>
+        <css src="css/rss-cart-v3.css"/>
     </head>
     <body>
         <attribute name="class" value="rss-cart-page"/>
@@ -36,6 +36,9 @@
                 <argument name="jsLayout" xsi:type="array">
                     <item name="components" xsi:type="array">
                         <item name="block-totals" xsi:type="array">
+                            <item name="config" xsi:type="array">
+                                <item name="template" xsi:type="string">Magento_Checkout/cart/totals/rss-estimated-only</item>
+                            </item>
                             <item name="children" xsi:type="array">
                                 <item name="grand-total" xsi:type="array">
                                     <item name="component" xsi:type="string">js/rss-cart-total</item>

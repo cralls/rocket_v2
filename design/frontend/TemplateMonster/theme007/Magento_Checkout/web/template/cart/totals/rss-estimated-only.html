@@ -1,0 +1,13 @@
+<!-- RSS Rev3: retain Magento's total component and render only the estimated total row. -->
+<div class="table-wrapper" data-bind="blockLoader: isLoading">
+    <table class="data table totals">
+        <caption class="table-caption" data-bind="text: $t('Total')"></caption>
+        <tbody>
+        <!-- ko foreach: elems() -->
+            <!-- ko if: getTemplate() === 'Magento_Checkout/cart/totals/rss-grand-total' -->
+                <!-- ko template: getTemplate() --><!-- /ko -->
+            <!-- /ko -->
+        <!-- /ko -->
+        </tbody>
+    </table>
+</div>
