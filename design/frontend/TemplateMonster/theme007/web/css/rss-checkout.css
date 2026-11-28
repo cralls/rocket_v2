@@ -1,4 +1,4 @@
-/* RSS Rev1, 2026-11-28: desktop and mobile checkout presentation. */
+/* RSS Rev2, 2026-11-28: hide the standalone checkout login link. */
 .rss-checkout-page { background: #fff; color: #252525; font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
 .rss-checkout-page .page-wrapper { padding-top: 0; }
 .rss-checkout-page .page-main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 40px; }
@@ -35,7 +35,7 @@
 .rss-checkout-page .rss-checkout-main .opc-progress-bar-item._active { color: #252525; border-bottom: 2px solid var(--rss-gold, #d8bb72); }
 .rss-checkout-page .rss-checkout-main .opc-progress-bar-item._complete span { text-decoration: underline; cursor: pointer; }
 .rss-checkout-page .checkout-container .rss-checkout-main .authentication-wrapper { float: right; margin: 0; max-width: none; }
-.rss-checkout-page .checkout-container .rss-checkout-main .authentication-wrapper .action-auth-toggle { color: var(--rss-bronze, #ce8e45); background: none; border: 0; padding: 0; font-size: 14px; text-transform: none; }
+.rss-checkout-page .checkout-container .rss-checkout-main .authentication-wrapper .action-auth-toggle { display: none !important; }
 
 .rss-checkout-page .rss-checkout-heading,
 .rss-checkout-page .opc-wrapper .step-title.rss-checkout-heading,
