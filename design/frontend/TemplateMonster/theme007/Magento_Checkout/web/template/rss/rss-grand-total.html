@@ -1,0 +1,20 @@
+<!-- RSS Rev1: show the native payable amount once, using the configured quote currency. -->
+<!-- ko if: isDisplayed() -->
+<tr class="grand totals">
+    <th class="mark" scope="row" data-bind="i18n: 'Total'"></th>
+    <td class="amount" data-bind="attr: {'data-th': $t('Total')}">
+        <strong><span class="price" data-bind="text: getValue()"></span></strong>
+        <!-- ko foreach: elems() -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+        <!-- /ko -->
+    </td>
+</tr>
+<!-- ko if: typeof $data.isBaseGrandTotalDisplayNeeded === 'function' && isBaseGrandTotalDisplayNeeded() -->
+<tr class="totals charge">
+    <th class="mark" scope="row" data-bind="i18n: basicCurrencyMessage"></th>
+    <td class="amount">
+        <span class="price" data-bind="text: getBaseValue(), attr: {'data-th': basicCurrencyMessage}"></span>
+    </td>
+</tr>
+<!-- /ko -->
+<!-- /ko -->

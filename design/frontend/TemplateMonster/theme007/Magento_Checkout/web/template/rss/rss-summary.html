@@ -1,4 +1,4 @@
-<!-- RSS Rev1: native items and totals with the existing coupon component between them. -->
+<!-- RSS Rev2: native order summary with the same Total label before and after shipping. -->
 <div class="opc-block-summary" data-bind="blockLoader: isLoading">
     <!-- ko foreach: elems() -->
         <!-- ko if: index !== 'totals' -->
@@ -13,7 +13,7 @@
     <!-- /ko -->
     <!-- ko if: $parent.showEstimatedTotal() -->
         <div class="rss-checkout-estimate">
-            <span data-bind="i18n: 'Estimated total'"></span>
+            <span data-bind="i18n: 'Total'"></span>
             <strong data-bind="text: $parent.getEstimatedTotal()"></strong>
         </div>
     <!-- /ko -->

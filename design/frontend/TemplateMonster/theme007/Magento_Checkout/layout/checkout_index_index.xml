@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- RSS Rev1, 2026-11-28: responsive checkout over Magento's native checkout components. -->
+<!-- RSS Rev2, 2026-11-28: use a single Total row on the responsive checkout. -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <head>
         <css src="css/rss-checkout.css"/>
@@ -116,6 +116,15 @@
                                                 <item name="template" xsi:type="string">Magento_Checkout/rss/rss-summary</item>
                                             </item>
                                             <item name="children" xsi:type="array">
+                                                <item name="totals" xsi:type="array">
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="grand-total" xsi:type="array">
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="template" xsi:type="string">Magento_Checkout/rss/rss-grand-total</item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
                                                 <item name="cart_items" xsi:type="array">
                                                     <item name="config" xsi:type="array">
                                                         <item name="template" xsi:type="string">Magento_Checkout/rss/rss-items</item>
