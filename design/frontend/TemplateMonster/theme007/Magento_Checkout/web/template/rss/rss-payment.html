@@ -12,6 +12,14 @@
          aria-hidden="false">
         <!-- ko if: (quoteIsVirtual) -->
             <!-- ko foreach: getRegion('customer-email') -->
+                <!-- ko ifnot: isCustomerLoggedIn() -->
+                <div class="rss-checkout-contact">
+                    <h2 class="rss-checkout-heading" data-bind="i18n: 'Contact'"></h2>
+                    <button type="button" class="rss-checkout-login" data-trigger="rss-checkout-authentication">
+                        <span data-bind="i18n: 'Log in'"></span>
+                    </button>
+                </div>
+                <!-- /ko -->
                 <!-- ko template: getTemplate() --><!-- /ko -->
             <!--/ko-->
         <!--/ko-->

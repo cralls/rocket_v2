@@ -4,18 +4,12 @@
  * See COPYING.txt for license details.
  */
 -->
-<!-- RSS Rev2, 2026-11-28: move sign-in next to Contact and keep the email tooltip hidden. -->
+<!-- RSS Rev2, 2026-11-28: keep the email tooltip hidden; each checkout step owns its Contact row. -->
 <!-- ko ifnot: isCustomerLoggedIn() -->
 
 <!-- ko foreach: getRegion('before-login-form') -->
 <!-- ko template: getTemplate() --><!-- /ko -->
 <!-- /ko -->
-<div class="rss-checkout-contact">
-    <h2 class="rss-checkout-heading" data-bind="i18n: 'Contact'"></h2>
-    <button type="button" class="rss-checkout-login" data-trigger="rss-checkout-authentication">
-        <span data-bind="i18n: 'Log in'"></span>
-    </button>
-</div>
 <form class="form form-login" data-role="email-with-possible-login"
       data-bind="submit:login"
       method="post">

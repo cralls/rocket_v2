@@ -9,6 +9,14 @@
          class="step-content"
          data-role="content">
 
+        <!-- ko if: !quoteIsVirtual && !isCustomerLoggedIn() -->
+            <div class="rss-checkout-contact">
+                <h2 class="rss-checkout-heading" data-bind="i18n: 'Contact'"></h2>
+                <button type="button" class="rss-checkout-login" data-trigger="rss-checkout-authentication">
+                    <span data-bind="i18n: 'Log in'"></span>
+                </button>
+            </div>
+        <!-- /ko -->
         <each if="!quoteIsVirtual" args="getRegion('customer-email')" render="" />
         <h2 class="step-title rss-checkout-heading" data-role="title" translate="'Delivery'"></h2>
         <each args="getRegion('address-list')" render="" />
