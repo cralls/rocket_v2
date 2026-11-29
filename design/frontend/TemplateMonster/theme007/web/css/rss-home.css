@@ -578,9 +578,11 @@
 
 /* The launcher may be inserted after playback starts. Keep this rule active
    for the whole intro rather than hiding only an already-mounted iframe. */
-body.rss-intro-playing #launcher {
-  display: none !important;
+body.rss-intro-playing #launcher,
+.cms-index-index:has(.rss-home-hero--video:not(.rss-home-hero--video-complete)) #launcher {
+  /* Keep the iframe measurable while Zendesk initializes. */
   visibility: hidden !important;
+  pointer-events: none !important;
 }
 @media (max-width: 767px) {
   .rss-home-hero--video-playing .rss-home-hero__skip,

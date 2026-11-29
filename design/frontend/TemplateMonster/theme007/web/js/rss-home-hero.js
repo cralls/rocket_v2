@@ -1,4 +1,4 @@
-/* RSS Rev2, 2026-11-28: full-frame intro, aligned skip target, and quiet Help launcher. */
+/* RSS Rev3, 2026-11-29: synchronize Zendesk visibility with the whole intro lifecycle. */
 define([], function () {
     'use strict';
 
@@ -13,6 +13,22 @@ define([], function () {
         var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var started = false;
         var completed = false;
+        var helpTimer;
+        var helpAttempts = 0;
+
+        function syncHelpVisibility() {
+            window.clearTimeout(helpTimer);
+            if (typeof window.zE === 'function') {
+                window.zE('webWidget', completed ? 'show' : 'hide');
+                return;
+            }
+            // Read the current completion state when Zendesk eventually loads.
+            // Never queue a stale hide after an end, skip, or autoplay failure.
+            helpAttempts += 1;
+            if (helpAttempts < 480) {
+                helpTimer = window.setTimeout(syncHelpVisibility, 250);
+            }
+        }
 
         function alignSkipTarget() {
             var width, height, scale;
@@ -51,6 +67,7 @@ define([], function () {
 
             completed = true;
             document.body.classList.remove('rss-intro-playing');
+            syncHelpVisibility();
 
             if (skipButton) {
                 skipButton.hidden = true;
@@ -96,7 +113,7 @@ define([], function () {
                     return;
                 }
                 alignSkipTarget();
-                document.body.classList.add('rss-intro-playing');
+
                 hero.classList.add('rss-home-hero--video-playing');
                 if (skipButton) {
                     skipButton.hidden = false;
@@ -132,6 +149,9 @@ define([], function () {
             showPodiums();
             return;
         }
+
+        document.body.classList.add('rss-intro-playing');
+        syncHelpVisibility();
 
         if (document.getElementById('rss-cookie-consent') &&
             getCookie('cookienotice') === null) {
