@@ -1,4 +1,4 @@
-/* RSS Rev2, 2026-11-21: align the open menu to the full compact header width. */
+/* RSS Rev3, 2026-11-29: match homepage menu typography and retain the full header width. */
 .rss-category-topbar {
   position: relative;
   z-index: 20;
@@ -67,7 +67,7 @@
 
 .rss-subpage-menu .rss-home-nav__label {
   color: #fff;
-  font-size: 18px;
+  font-size: clamp(17px, 5.97vw, 24px);
   font-weight: 500;
   text-transform: uppercase;
 }
@@ -75,5 +75,11 @@
 .rss-subpage-menu .rss-home-nav__chevron { flex: 0 0 32px; }
 .rss-subpage-menu .rss-home-nav__chevron img { display: block; width: 32px; height: 32px; }
 .rss-subpage-menu .rss-home-nav__secondary { margin: 0 12px; }
-.rss-subpage-menu .rss-home-nav__tab { font-size: clamp(12px, 4vw, 18px); }
+.rss-subpage-menu .rss-home-nav__tab { font-size: clamp(12px, 4.98vw, 20px); }
 .rss-subpage-menu .rss-home-nav__tablinks { grid-template-columns: 1fr; }
+
+/* Use the same type scale as the homepage at its desktop breakpoint. */
+@media (min-width: 768px) {
+  .rss-subpage-menu .rss-home-nav__label { font-size: 20px; }
+  .rss-subpage-menu .rss-home-nav__tab { font-size: 16px; }
+}
