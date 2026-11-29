@@ -1,4 +1,4 @@
-/* RSS Rev3, 2026-11-29: match homepage menu typography and retain the full header width. */
+/* RSS Rev4, 2026-11-29: match homepage menu spacing, typography, and controls. */
 .rss-category-topbar {
   position: relative;
   z-index: 20;
@@ -49,7 +49,8 @@
   box-sizing: border-box;
   margin: 0;
   max-width: none;
-  padding: 0 12px;
+  padding: 0 15px;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
   width: 100%;
 }
 
@@ -57,29 +58,38 @@
   align-items: center;
   display: flex;
   justify-content: space-between;
-  min-height: 52px;
+  height: 77px;
   width: 100%;
 }
 
-.rss-subpage-menu .rss-home-nav__group + .rss-home-nav__group:not(._open) .rss-home-nav__item {
-  border-top: 1px solid #6f6f6f;
-}
+.rss-subpage-menu .rss-home-nav__item { border: 0; }
+.rss-subpage-menu .rss-home-nav__group:not(._open) .rss-home-nav__item { border-top: 1px solid #6f6f6f; }
+.rss-subpage-menu .rss-home-nav__group._open + .rss-home-nav__group:not(._open) .rss-home-nav__item { border-top: 0; }
+.rss-subpage-menu .rss-home-nav,
+.rss-subpage-menu .rss-home-nav * { box-sizing: border-box; }
+.rss-subpage-menu .rss-home-nav a { text-decoration: none; }
 
 .rss-subpage-menu .rss-home-nav__label {
   color: #fff;
   font-size: clamp(17px, 5.97vw, 24px);
   font-weight: 500;
+  line-height: 40px;
   text-transform: uppercase;
 }
 
-.rss-subpage-menu .rss-home-nav__chevron { flex: 0 0 32px; }
-.rss-subpage-menu .rss-home-nav__chevron img { display: block; width: 32px; height: 32px; }
-.rss-subpage-menu .rss-home-nav__secondary { margin: 0 12px; }
+.rss-subpage-menu .rss-home-nav__chevron { align-items: center; display: flex; flex: 0 0 40px; height: 40px; justify-content: center; width: 40px; }
+.rss-subpage-menu .rss-home-nav__chevron img { display: block; width: 40px; height: 40px; }
 .rss-subpage-menu .rss-home-nav__tab { font-size: clamp(12px, 4.98vw, 20px); }
-.rss-subpage-menu .rss-home-nav__tablinks { grid-template-columns: 1fr; }
 
-/* Use the same type scale as the homepage at its desktop breakpoint. */
+@media (max-width: 374px) {
+  .rss-subpage-menu .rss-home-nav { padding-left: 11px; padding-right: 11px; }
+}
+/* Match homepage row and chevron geometry at its desktop breakpoint. */
 @media (min-width: 768px) {
+  .rss-subpage-menu .rss-home-nav { padding-left: 0; padding-right: 0; }
+  .rss-subpage-menu .rss-home-nav__item { height: 64px; }
+  .rss-subpage-menu .rss-home-nav__chevron { flex-basis: 32px; height: 32px; width: 32px; }
+  .rss-subpage-menu .rss-home-nav__chevron img { height: 32px; width: 32px; }
   .rss-subpage-menu .rss-home-nav__label { font-size: 20px; }
   .rss-subpage-menu .rss-home-nav__tab { font-size: 16px; }
 }
