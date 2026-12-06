@@ -592,3 +592,13 @@ body.rss-intro-playing #launcher,
     right: var(--rss-video-right, 0px);
   }
 }
+
+/* RSS aligned mobile banner labels — Rev1, 2026-12-06.
+   Anchor each rotated phrase at the same height instead of centering its length. */
+@media (max-width: 767px) {
+  .rss-home-hero__label {
+    top: 11%;
+    transform-origin: 0 0;
+    transform: rotate(90deg) translateY(-50%);
+  }
+}
