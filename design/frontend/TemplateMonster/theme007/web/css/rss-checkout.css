@@ -278,3 +278,20 @@
 .checkout-index-index.rss-checkout-page .rss-newsletter-choice { margin-top: 12px; }
 .checkout-index-index.rss-checkout-page .rss-checkout-main .fieldset.address
 :is([name="shippingAddress.company"], [name="shippingAddress.fax"], [name="shippingAddress.custom_attributes.shipping_email"]) { display: none !important; }
+
+/* RSS Rev7, 2026-12-13: distinguish persistent field labels from entered values. */
+.checkout-index-index.rss-checkout-page .rss-checkout-main
+  :is(#customer-email-fieldset, .fieldset.address, .rss-checkout-credit-card) .field:not(.choice) > label.label,
+.checkout-index-index.rss-checkout-page .rss-checkout-main
+  :is(#customer-email-fieldset, .fieldset.address, .rss-checkout-credit-card) .field:not(.choice) > label.label > span {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 400 !important;
+  line-height: 15px;
+  color: #707070 !important;
+}
+.checkout-index-index.rss-checkout-page .rss-checkout-main
+  :is(#customer-email-fieldset, .fieldset.address, .rss-checkout-credit-card) :is(input.input-text, select, textarea) {
+  font-weight: 400;
+  color: #252525;
+}
