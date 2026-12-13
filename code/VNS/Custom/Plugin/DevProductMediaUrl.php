@@ -1,6 +1,6 @@
 <?php
 /**
- * RSS Rev3, 2026-12-13: honor external media for galleries and cart thumbnails.
+ * RSS Rev4, 2026-12-13: share external media URLs with checkout thumbnails.
  * Intercept gallery collections, including Magento versions using Image helpers.
  */
 namespace VNS\Custom\Plugin;
@@ -83,7 +83,7 @@ class DevProductMediaUrl
         return $result;
     }
 
-    private function getExternalImageUrl(string $file, $product): ?string
+    public function getExternalImageUrl(string $file, $product): ?string
     {
         $mediaUrl = rtrim($product->getStore()->getBaseUrl(UrlInterface::URL_TYPE_MEDIA, true), '/') . '/';
         $mediaHost = strtolower((string)parse_url($mediaUrl, PHP_URL_HOST));
