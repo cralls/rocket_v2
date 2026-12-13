@@ -224,3 +224,57 @@
 .checkout-index-index.rss-checkout-page .rss-checkout-main .rss-checkout-credit-card .field.cvv > .control > .input-text { padding-right: 40px; }
 
 .checkout-index-index.rss-checkout-page [name="shippingAddress.custom_attributes.shipping_gift"] { display: none !important; }
+
+/* RSS Rev6, 2026-12-13: the approved checkout type scale and compact field layout. */
+@font-face {
+  font-family: "RSS Checkout Inter";
+  src: url("../fonts/rss/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+.checkout-index-index.rss-checkout-page { font-family: "RSS Checkout Inter", "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 400; color: #252525; }
+.checkout-index-index.rss-checkout-page :is(input, select, textarea, button) { font-family: inherit; letter-spacing: normal; }
+.checkout-index-index.rss-checkout-page .rss-checkout-brand__mark { -webkit-mask: none; mask: none; }
+.rss-checkout-brand__mobile-name { display: none; }
+.checkout-index-index.rss-checkout-page :is(.rss-checkout-link, .rss-checkout-login, .rss-checkout-policies a) { font-family: inherit; font-weight: 400; }
+.checkout-index-index.rss-checkout-page .rss-checkout-main .rss-checkout-heading,
+.checkout-index-index.rss-checkout-page #checkout-step-payment > .form > .fieldset > .legend { font-family: inherit; font-size: 21px; font-weight: 500; line-height: 1.3; }
+.checkout-index-index.rss-checkout-page .rss-checkout-contact { margin-bottom: 14px; }
+.checkout-index-index.rss-checkout-page .rss-checkout-contact .rss-checkout-heading { margin-bottom: 0; }
+.checkout-index-index.rss-checkout-page #checkout-step-shipping .form-login { margin-bottom: 27px; }
+.checkout-index-index.rss-checkout-page #customer-email-fieldset > .field > .control > .note[data-bind*="isPasswordVisible"] { display: none !important; }
+.checkout-index-index.rss-checkout-page #customer-email-fieldset > .field > label.label::after { content: none; }
+.checkout-index-index.rss-checkout-page .rss-checkout-main .fieldset.address .field { margin-bottom: 12px; }
+.checkout-index-index.rss-checkout-page .rss-checkout-main .fieldset.address .street .field { margin-bottom: 12px; }
+.checkout-index-index.rss-checkout-page #opc-shipping_method { border-top: 0; padding-top: 0; margin-top: 27px; }
+.checkout-index-index.rss-checkout-page #opc-shipping_method > .checkout-shipping-method { border-top: 0; padding-top: 0; }
+.checkout-index-index.rss-checkout-page #opc-shipping_method .step-title { font-family: inherit; font-size: 16px; font-weight: 400; line-height: 24px; margin-bottom: 12px; }
+.checkout-index-index.rss-checkout-page :is(.no-quotes-block, .rss-checkout-secure) { font-family: inherit; font-weight: 400; font-size: 14px; line-height: 21px; }
+.checkout-index-index.rss-checkout-page .rss-newsletter-choice { display: flex; align-items: center; gap: 8px; margin: 0; color: #252525; font-size: 14px; font-weight: 400; line-height: 21px; }
+.checkout-index-index.rss-checkout-page .rss-newsletter-choice input { appearance: auto; width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; flex: 0 0 18px; accent-color: #1773b0; }
+.checkout-index-index.rss-checkout-page .rss-checkout-sidebar .product-item-name,
+.checkout-index-index.rss-checkout-page .rss-checkout-sidebar .subtotal .price { font-family: inherit; font-weight: 400; font-size: 14px; line-height: 21px; }
+.checkout-index-index.rss-checkout-page .rss-checkout-sidebar .product-item-name-block { min-width: 0; flex: 1; }
+.checkout-index-index.rss-checkout-page .rss-checkout-sidebar .product.options { display: block; padding: 0; margin: 0; border: 0; }
+.checkout-index-index.rss-checkout-page .rss-checkout-sidebar .product.options .content { font-size: 12px; font-weight: 400; line-height: 18px; color: #707070; }
+.checkout-index-index.rss-checkout-page .rss-checkout-sidebar .item-options { margin: 0; }
+.checkout-index-index.rss-checkout-page .rss-checkout-sidebar .item-options dt { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.checkout-index-index.rss-checkout-page .rss-checkout-sidebar .item-options dd { display: inline; float: none; margin: 0; padding: 0; font-size: inherit; line-height: inherit; font-style: normal; color: inherit; }
+.checkout-index-index.rss-checkout-page .rss-checkout-sidebar .item-options dd + dt + dd::before { content: " / "; }
+.checkout-index-index.rss-checkout-page .rss-checkout-sidebar .product-item { margin-bottom: 22px; }
+.checkout-index-index.rss-checkout-page .rss-checkout-sidebar .product-item .product-item-inner { min-height: 72px; }
+.checkout-index-index.rss-checkout-page .rss-checkout-sidebar .product-item-inner .subtotal { margin: 0; min-width: max-content; }
+.checkout-index-index.rss-checkout-page .rss-checkout-summary-toggle > strong { font-family: inherit; font-size: 17px; font-weight: 500; }
+@media (max-width: 767px) {
+  .checkout-index-index.rss-checkout-page .rss-checkout-brand { display: flex; align-items: center; gap: 8px; width: auto; min-width: 0; height: 32px; }
+  .checkout-index-index.rss-checkout-page .rss-checkout-brand__art { width: 32px; height: 30.24px; flex: 0 0 32px; transform: none; }
+  .checkout-index-index.rss-checkout-page .rss-checkout-brand__mark { top: 0; left: 0; transform: scale(.8); transform-origin: 0 0; }
+  .checkout-index-index.rss-checkout-page .rss-checkout-brand__wordmark { display: none; }
+  .checkout-index-index.rss-checkout-page .rss-checkout-brand__mobile-name { display: block; font-family: inherit; font-size: clamp(14px, 5.38vw, 21px); font-weight: 500; line-height: 1.3; white-space: nowrap; color: #252525; }
+  .checkout-index-index.rss-checkout-page .rss-checkout-header { gap: 12px; }
+}
+
+.checkout-index-index.rss-checkout-page .rss-newsletter-choice { margin-top: 12px; }
+.checkout-index-index.rss-checkout-page .rss-checkout-main .fieldset.address
+:is([name="shippingAddress.company"], [name="shippingAddress.fax"], [name="shippingAddress.custom_attributes.shipping_email"]) { display: none !important; }

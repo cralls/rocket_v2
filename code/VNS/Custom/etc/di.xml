@@ -24,4 +24,7 @@
         <plugin name="restrict_order_plugin" type="VNS\Custom\Plugin\OrderRestrictPlugin" sortOrder="10"/>
     </type>
 
+<type name="Magento\Checkout\Model\PaymentInformationManagement">
+    <plugin name="vns_custom_newsletter_checkout_consent" type="VNS\Custom\Plugin\CheckoutNewsletter" sortOrder="100"/>
+</type>
 </config>

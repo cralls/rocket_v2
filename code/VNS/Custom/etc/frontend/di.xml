@@ -19,4 +19,7 @@
     <type name="Magento\Checkout\CustomerData\DefaultItem">
         <plugin name="vns_custom_checkout_item_media" type="VNS\Custom\Plugin\CheckoutItemMedia" sortOrder="100"/>
     </type>
+    <type name="Magento\Checkout\Model\DefaultConfigProvider">
+        <plugin name="vns_custom_newsletter_checkout_config" type="VNS\Custom\Plugin\CheckoutNewsletter" sortOrder="100"/>
+    </type>
 </config>

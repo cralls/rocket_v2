@@ -1,5 +1,5 @@
 <?php
-/** RSS Rev1, 2026-11-28: use the checkout design's address labels and field order. */
+/** RSS Rev2, 2026-12-13: streamline delivery fields without changing Phone validation. */
 
 namespace VNS\Custom\Plugin;
 
@@ -48,8 +48,24 @@ class CheckoutFieldLabels
         }
     }
 
+    private function hideExtraFields(array &$fields): void
+    {
+        foreach ($fields as $key => &$field) {
+            $label = strtolower(trim(strip_tags((string) ($field['label'] ?? ''))));
+            if (in_array($key, ['company', 'fax', 'shipping_email'], true) || $label === 'shipping email') {
+                $field['visible'] = false;
+                $field['required'] = false;
+                unset($field['validation']['required-entry']);
+            }
+            if (isset($field['children'])) {
+                $this->hideExtraFields($field['children']);
+            }
+        }
+    }
+
     private function applyLabels(array &$fields): void
     {
+        $this->hideExtraFields($fields);
         $titles = [
             'country_id' => [__('Country/Region'), 0],
             'firstname' => [__('First name'), 10],

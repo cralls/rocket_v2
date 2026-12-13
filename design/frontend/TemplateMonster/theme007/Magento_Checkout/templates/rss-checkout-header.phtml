@@ -11,6 +11,7 @@
             <img class="rss-checkout-brand__wordmark" alt=""
                  src="<?= $block->escapeUrl($block->getViewFileUrl('images/rss/cart-logo-wordmark.svg')) ?>" />
         </span>
+        <span class="rss-checkout-brand__mobile-name" aria-hidden="true">Rocket Science Sports</span>
     </a>
     <a class="rss-checkout-link" href="<?= $block->escapeUrl($block->getUrl('checkout/cart')) ?>">
         <?= $block->escapeHtml(__('Cart (%1)', $block->getItemsSummaryQty())) ?>
