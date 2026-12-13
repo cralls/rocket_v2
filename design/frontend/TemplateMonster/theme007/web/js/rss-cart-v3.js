@@ -1,4 +1,4 @@
-/* RSS Rev2, 2026-11-28: route the last decrement through Magento's remove action. */
+/* RSS Rev3, 2026-12-13: show options before price and retain Magento quantity/remove actions. */
 define(['jquery', 'mage/translate'], function ($, $t) {
     'use strict';
 
@@ -31,12 +31,13 @@ define(['jquery', 'mage/translate'], function ($, $t) {
             var $row = $(this);
             var $details = $row.find('.product-item-details').first();
             var $name = $details.find('.product-item-name').first();
+            var $options = $details.find('.item-options').first();
             var $price = $row.children('td.col.price, td.col.msrp').first();
             var $qty = $row.find('[data-role="cart-item-qty"]').first();
 
             if ($name.length && $price.length) {
                 $('<div>', {'class': 'rss-cart-unit-price'})
-                    .append($price.contents()).insertAfter($name);
+                    .append($price.contents()).insertAfter($options.length ? $options : $name);
                 $price.addClass('rss-cart-price-moved');
             } else if ($price.length) {
                 movedAll = false;

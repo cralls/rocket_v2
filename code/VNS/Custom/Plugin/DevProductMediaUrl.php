@@ -1,6 +1,6 @@
 <?php
 /**
- * RSS Rev2, 2026-11-01: honor external media for parent and variation galleries.
+ * RSS Rev3, 2026-12-13: honor external media for galleries and cart thumbnails.
  * Intercept gallery collections, including Magento versions using Image helpers.
  */
 namespace VNS\Custom\Plugin;
@@ -62,6 +62,22 @@ class DevProductMediaUrl
                 if (isset($result['gallery'][$mainImageId][$key])) {
                     $result[$key] = $result['gallery'][$mainImageId][$key];
                 }
+            }
+        }
+        return $result;
+    }
+
+    /** Keep Magento's renderer and chosen product, bypassing only remote cache URLs. */
+    public function afterGetImage($subject, $result, $product, $imageId, $attributes = [])
+    {
+        if ($imageId !== 'cart_page_product_thumbnail') {
+            return $result;
+        }
+        foreach (['small_image', 'thumbnail', 'image'] as $role) {
+            $url = $this->getExternalImageUrl((string) $product->getData($role), $product);
+            if ($url !== null) {
+                $result->setImageUrl($url);
+                break;
             }
         }
         return $result;

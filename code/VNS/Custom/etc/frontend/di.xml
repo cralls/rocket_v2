@@ -13,4 +13,7 @@
     <type name="Magento\Checkout\Block\Checkout\LayoutProcessor">
         <plugin name="vns_custom_checkout_field_labels" type="VNS\Custom\Plugin\CheckoutFieldLabels" sortOrder="100"/>
     </type>
+    <type name="Magento\Checkout\Block\Cart\Item\Renderer">
+        <plugin name="vns_custom_external_cart_media" type="VNS\Custom\Plugin\DevProductMediaUrl" sortOrder="100"/>
+    </type>
 </config>
